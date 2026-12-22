@@ -30,10 +30,22 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="font-display text-3xl font-semibold leading-tight text-slate-900 md:text-4xl">
+      <h2
+        className={`font-display text-3xl font-semibold leading-tight md:text-4xl ${
+          tone === 'light' ? 'text-white' : 'text-slate-900'
+        }`}
+      >
         {title}
       </h2>
-      {intro && <p className="mt-5 text-base leading-relaxed text-slate-600">{intro}</p>}
+      {intro && (
+        <p
+          className={`mt-5 text-base leading-relaxed ${
+            tone === 'light' ? 'text-slate-300' : 'text-slate-600'
+          }`}
+        >
+          {intro}
+        </p>
+      )}
     </div>
   );
 }
