@@ -2,14 +2,16 @@ name: Deploy website to GitHub Pages
 
 on:
   push:
-    branches: [deploy/github-pages]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages-deploy
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,6 +42,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
