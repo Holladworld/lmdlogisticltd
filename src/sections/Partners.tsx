@@ -1,23 +1,35 @@
 import { BadgeCheck, Ship } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 
-const carrierMarks = [
+const partnerMarks = [
   {
-    name: 'Maersk and Hapag-Lloyd',
-    type: 'Ocean carrier partners',
-    image: '/GEMINI.png',
-    className: 'h-24 w-[26rem]',
+    name: 'Great Eastern',
+    type: 'Shipping partner',
+    image: 'https://www.baliprocargo.com/wp-content/uploads/2022/03/Great_Eastern_logo.svg_.png',
+    className: 'h-20 w-64',
   },
   {
-    name: 'Hapag-Lloyd',
-    type: 'Ocean carrier partner',
-    image: '/images_-_2026-12-22T105637.575.jpeg',
-    className: 'h-24 w-[26rem]',
+    name: 'DHL',
+    type: 'Logistics network',
+    image: 'https://www.baliprocargo.com/wp-content/uploads/2022/03/dhl.png',
+    className: 'h-20 w-64',
+  },
+  {
+    name: 'Ocean Network Express',
+    type: 'Ocean carrier',
+    image: 'https://www.baliprocargo.com/wp-content/uploads/2022/03/one-line.png',
+    className: 'h-20 w-64',
+  },
+  {
+    name: 'Bali Pro Sourcing',
+    type: 'Partner mark',
+    image: 'https://www.baliprocargo.com/wp-content/uploads/2022/03/Watermark.png',
+    className: 'h-20 w-64',
   },
 ];
 
 export function Partners() {
-  const marqueeItems = [...carrierMarks, ...carrierMarks];
+  const marqueeItems = [...partnerMarks, ...partnerMarks];
 
   return (
     <section id="partners" className="bg-white py-20 md:py-24">
@@ -25,7 +37,7 @@ export function Partners() {
         <SectionHeading
           eyebrow="Partners & Accreditations"
           title="Trusted carrier relationships and recognised industry standards"
-          intro="Our Lagos operations are supported by established ocean-carrier relationships and recognised logistics, moving and compliance organisations."
+          intro="Our Lagos operations are supported by established logistics relationships and recognised industry organisations."
         />
 
         <div className="relative mt-12 overflow-hidden">
@@ -35,14 +47,20 @@ export function Partners() {
             {marqueeItems.map((partner, index) => (
               <div
                 key={`${partner.name}-${index}`}
-                className="flex w-[28rem] shrink-0 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-7 py-6 shadow-sm"
+                className="flex w-[18rem] shrink-0 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-7 py-6 shadow-sm sm:w-[22rem]"
               >
                 <img
                   src={partner.image}
                   alt={`${partner.name} logo`}
                   className={`${partner.className} max-w-full object-contain`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  onError={(event) => {
+                    event.currentTarget.style.visibility = 'hidden';
+                  }}
                 />
-                <div className="mt-3 flex items-center gap-2 text-center">
+                <p className="mt-2 text-sm font-bold text-slate-800">{partner.name}</p>
+                <div className="mt-2 flex items-center gap-2 text-center">
                   <Ship className="h-4 w-4 text-brand-600" />
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     {partner.type}
@@ -57,17 +75,17 @@ export function Partners() {
           <div>
             <div className="flex items-center gap-2">
               <BadgeCheck className="h-5 w-5 text-brand-600" />
-              <p className="font-display text-lg font-bold text-slate-900">Accreditations & partnerships</p>
+              <p className="font-display text-lg font-bold text-slate-900">Accreditations & industry recognition</p>
             </div>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
-              FIAM, Bureau Veritas, WACO, IATA, TRACE, EcoVadis and AEO marks supplied by
-              LMD International Logistics.
+              Accreditation and industry marks supplied for LMD International Logistics.
             </p>
           </div>
           <img
-            src="/accreditations-sprite.webp"
-            alt="LMD International Logistics accreditations and partnerships including FIAM, Bureau Veritas, WACO, IATA, TRACE, EcoVadis and AEO"
+            src="https://www.creseada.com/images/accreditations-sprite.webp"
+            alt="LMD International Logistics accreditations and industry marks"
             loading="lazy"
+            referrerPolicy="no-referrer"
             className="h-auto w-full max-w-xl rounded-xl bg-white object-contain shadow-sm md:w-[32rem]"
           />
         </div>
