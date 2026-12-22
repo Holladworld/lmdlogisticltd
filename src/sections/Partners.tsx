@@ -59,7 +59,8 @@ export function Partners() {
                     event.currentTarget.style.visibility = 'hidden';
                   }}
                 />
-                <div className="mt-3 flex items-center gap-2 text-center">
+                <p className="mt-2 text-sm font-bold text-slate-800">{partner.name}</p>
+                <div className="mt-2 flex items-center gap-2 text-center">
                   <Ship className="h-4 w-4 text-brand-600" />
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     {partner.type}
